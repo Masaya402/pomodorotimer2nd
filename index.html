@@ -45,6 +45,8 @@
     <button id="pause" disabled>一時停止</button>
     <button id="reset">リセット</button>
   </div>
+  <!-- ボクシングのゴング音 -->
+  <audio id="gong" src="https://assets.mixkit.co/sfx/preview/mixkit-boxing-short-bell-2015.mp3" preload="auto"></audio>
 
   <script>
     const WORK_MINUTES = 25;
@@ -56,6 +58,7 @@
     const startBtn = document.getElementById("start");
     const pauseBtn = document.getElementById("pause");
     const resetBtn = document.getElementById("reset");
+const gong = document.getElementById("gong");
 
     function formatTime(seconds) {
       const m = String(Math.floor(seconds / 60)).padStart(2, "0");
@@ -82,6 +85,8 @@
 
     startBtn.addEventListener("click", () => {
       if (!intervalId) {
+        gong.currentTime = 0;
+        gong.play();
         intervalId = setInterval(tick, 1000);
         startBtn.disabled = true;
         pauseBtn.disabled = false;
