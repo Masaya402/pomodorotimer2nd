@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポモドーロタイマー</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f6f8;
+    }
+    h1 {
+      margin-bottom: 40px;
+    }
+    #timer {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+    button {
+      background: #ff6347;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      margin: 5px;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff8269;
+    }
+  </style>
+</head>
+<body>
+  <h1>ポモドーロタイマー</h1>
+  <div id="timer">25:00</div>
+  <div>
+    <button id="start">スタート</button>
+    <button id="pause" disabled>一時停止</button>
+    <button id="reset">リセット</button>
+  </div>
+
+  <script>
+    const WORK_MINUTES = 25;
+    let duration = WORK_MINUTES * 60; // 秒
+    let remaining = duration;
+    let intervalId = null;
+
+    const timerEl = document.getElementById("timer");
+    const startBtn = document.getElementById("start");
+    const pauseBtn = document.getElementById("pause");
+    const resetBtn = document.getElementById("reset");
+
+    function formatTime(seconds) {
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateDisplay() {
+      timerEl.textContent = formatTime(remaining);
+    }
+
+    function tick() {
+      if (remaining > 0) {
+        remaining -= 1;
+        updateDisplay();
+      } else {
+        clearInterval(intervalId);
+        intervalId = null;
+        alert("時間です！お疲れ様でした。");
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+      }
+    }
+
+    startBtn.addEventListener("click", () => {
+      if (!intervalId) {
+        intervalId = setInterval(tick, 1000);
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+      }
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      clearInterval(intervalId);
+      intervalId = null;
+      remaining = duration;
+      updateDisplay();
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
